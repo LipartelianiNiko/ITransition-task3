@@ -9,13 +9,18 @@ namespace ITransition_task3.Controllers
 
 
         [HttpGet("niko_liparteliani_dev_gmail_com")]
-        public ActionResult<int> GetLowestCommonMultiple([FromQuery] int x, [FromQuery] int y)
+        public ActionResult<int> GetLowestCommonMultiple([FromQuery] String? x, [FromQuery] String? y)
         {
+            if (!int.TryParse(x, out int a) ||
+                !int.TryParse(y, out int b) ||
+                a <= 0 || b <= 0)
+            {
+                return Content("NaN", "text/plain");
+            }
 
-            if (x <= 0 || y <= 0) return Content("NaN", "text/plain");
-            return Content(calculateLowestCommonMultiple(x, y).ToString(), "text/plain");
-
-
+            return Content(
+                calculateLowestCommonMultiple(a, b).ToString(),
+                "text/plain");
         }
 
         public int calculateLowestCommonMultiple(int x, int y)
