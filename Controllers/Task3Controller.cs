@@ -11,8 +11,8 @@ namespace ITransition_task3.Controllers
         [HttpGet("niko_liparteliani_dev_gmail_com")]
         public ActionResult<int> GetLowestCommonMultiple([FromQuery] String? x, [FromQuery] String? y)
         {
-            if (!int.TryParse(x, out int a) ||
-                !int.TryParse(y, out int b) ||
+            if (!ulong.TryParse(x, out ulong a) ||
+                !ulong.TryParse(y, out ulong b) ||
                 a <= 0 || b <= 0)
             {
                 return Content("NaN", "text/plain");
@@ -23,21 +23,16 @@ namespace ITransition_task3.Controllers
                 "text/plain");
         }
 
-        public int calculateLowestCommonMultiple(int x, int y)
+        public ulong calculateLowestCommonMultiple(ulong x, ulong y)
         {
             if (x == 0 || y == 0) return 0;
 
-            x = Math.Abs(x);
-            y = Math.Abs(y);
-            int gcd = findGCD(x, y);
+            ulong gcd = findGCD(x, y);
             return (x / gcd) * y;
         }
 
-        public int findGCD(int x, int y)
+        public ulong findGCD(ulong x, ulong y)
         {
-            x = Math.Abs(x);
-            y = Math.Abs(y);
-
             if (x == 0) return y;
             return findGCD(y % x, x);
         }
