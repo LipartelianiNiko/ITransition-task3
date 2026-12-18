@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using System.Numerics;
 
 namespace ITransition_task3.Controllers
 {
@@ -11,8 +12,8 @@ namespace ITransition_task3.Controllers
         [HttpGet("niko_liparteliani_dev_gmail_com")]
         public ActionResult<int> GetLowestCommonMultiple([FromQuery] String? x, [FromQuery] String? y)
         {
-            if (!ulong.TryParse(x, out ulong a) ||
-                !ulong.TryParse(y, out ulong b) ||
+            if (!BigInteger.TryParse(x, out BigInteger a) ||
+                !BigInteger.TryParse(y, out BigInteger b) ||
                 a <= 0 || b <= 0)
             {
                 return Content("NaN", "text/plain");
@@ -23,15 +24,15 @@ namespace ITransition_task3.Controllers
                 "text/plain");
         }
 
-        public ulong calculateLowestCommonMultiple(ulong x, ulong y)
+        public BigInteger calculateLowestCommonMultiple(BigInteger x, BigInteger y)
         {
             if (x == 0 || y == 0) return 0;
 
-            ulong gcd = findGCD(x, y);
+            BigInteger gcd = findGCD(x, y);
             return (x / gcd) * y;
         }
 
-        public ulong findGCD(ulong x, ulong y)
+        public BigInteger findGCD(BigInteger x, BigInteger y)
         {
             if (x == 0) return y;
             return findGCD(y % x, x);
